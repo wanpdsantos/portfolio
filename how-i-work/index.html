@@ -76,15 +76,20 @@
           <ul>
             <li>
               Comms stores messages in <strong>DynamoDB</strong> (append-heavy,
-              partition-friendly, 90-day TTL) and money in
-              <strong>Postgres</strong> (transactional) — one product, two
+              partition-friendly, 90-day TTL) and the orders and relational
+              records its API needs — the data that has to join and stay
+              transactional — in <strong>Postgres</strong>. One product, two
               stores, each matched to its workload.
             </li>
             <li>
-              ExpertCV is <strong>DynamoDB-only</strong>: single-user documents
-              with a composite key of (userId, curriculumId) make an unscoped
-              query impossible to write by accident. No Postgres because
-              nothing there is relational enough to earn one.
+              PilatesTime is a modular monolith whose independent modules still
+              react to each other's domain events. I weighed a transactional
+              outbox against a synchronous observer and chose the observer:
+              handlers run inside the same database transaction as the change
+              that triggers them, so a module's reaction commits atomically
+              with the event. A full async outbox relay would be
+              overengineering when the modules already share one database and
+              want immediate consistency.
             </li>
             <li>
               Comms replaced Stripe <strong>webhooks</strong> with
