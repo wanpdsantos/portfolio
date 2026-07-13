@@ -1,0 +1,30 @@
+---
+default_stages:
+  - pre-commit
+
+# Nothing to lint in generated/binary assets or design scratch dirs.
+exclude: '(^|/)(\.impeccable/|.*\.(woff2|jpg|jpeg|png|ico)$)'
+
+repos:
+  # File hygiene — safe, non-reformatting checks for a static HTML/CSS site.
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-yaml            # validates the workflow + this config
+      - id: check-json
+      - id: end-of-file-fixer     # every file ends in exactly one newline
+      - id: trailing-whitespace
+      - id: check-case-conflict   # case-insensitive filesystem safety (macOS/Windows)
+      - id: check-merge-conflict  # blocks stray <<<<<<< markers
+      - id: mixed-line-ending
+        args: ['--fix=lf']
+      - id: check-symlinks
+      - id: check-added-large-files
+        args: ['--maxkb=2048']    # catch oversized images/fonts before they land
+
+  # Typo checking for site copy (HTML/Markdown). Copy is the product here.
+  - repo: https://github.com/codespell-project/codespell
+    rev: v2.4.1
+    hooks:
+      - id: codespell
+        args: ['--check-filenames']
