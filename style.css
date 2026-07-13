@@ -459,6 +459,10 @@ a:hover {
   margin-bottom: var(--s-7);
 }
 
+.projects-intro p + p {
+  margin-top: 1.1em;
+}
+
 .project {
   display: grid;
   gap: var(--s-4) var(--s-8);
