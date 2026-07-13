@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Projects — Wanderson Pinto</title>
+    <meta
+      name="description"
+      content="Five real, deployed, operated systems: PilatesTime, RuralOps, Comms, ExpertCV, and the internal platform they all run on — each with a stack chosen for its problem."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='9' fill='%232A4A73'/%3E%3Ctext x='32' y='45' font-family='Helvetica,Arial,sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23F4F6F9'%3EW%3C/text%3E%3C/svg%3E"
+    />
+    <link
+      rel="preload"
+      href="../public/fonts/schibsted-grotesk-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container">
+        <a class="brand" href="../">Wanderson Pinto</a>
+        <nav class="site-nav" aria-label="Main">
+          <a href="./" aria-current="page">Projects</a>
+          <a href="../how-i-work/">How I Work</a>
+          <a href="../about.html">About</a>
+        </nav>
+        <a class="button nav-cta" href="mailto:wanpdsantos@gmail.com">Get in touch →</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="page-hero container">
+        <h1>Every project below is real, deployed, and operated by me.</h1>
+        <p class="lead">
+          Not tutorials, not weekend clones. Multi-tenant SaaS products with
+          paying users' problems in mind, running on AWS infrastructure I
+          wrote, deployed by pipelines I built — each with a stack chosen for
+          that problem, and a case study explaining why.
+        </p>
+      </section>
+
+      <section class="section container" aria-label="Project index">
+        <article class="project" id="pilatestime">
+          <div class="project-meta">
+            <h3>PilatesTime</h3>
+            <span class="project-live">
+              <a href="https://pilatestime.com.br">pilatestime.com.br</a>
+              <span class="live-note">· live</span>
+            </span>
+            <p class="project-stack">
+              Fastify · Drizzle · PostgreSQL · React 19 · TanStack · Stripe ·
+              ECS Fargate
+            </p>
+          </div>
+          <div class="project-body">
+            <p><strong>Multi-tenant B2B SaaS for Pilates studios.</strong></p>
+            <p>
+              Scheduling, customer &amp; medical records, enrollments, billing
+              with Brazilian payment methods (PIX), financial analytics, and
+              automated reminders — the whole operating system of a studio, in
+              two languages.
+            </p>
+            <p>
+              <span class="receipt-label">Why read it:</span> an event-driven
+              core on the Transactional Outbox pattern, capability-based RBAC
+              (8 roles, 40+ actions), and 37 Playwright e2e specs. This is the
+              "run a real business on it" case study.
+            </p>
+            <p class="case-cta">
+              <span class="case-pending">Full case study in progress.</span>
+            </p>
+          </div>
+        </article>
+
+        <article class="project" id="ruralops">
+          <div class="project-meta">
+            <h3>RuralOps</h3>
+            <p class="project-stack">
+              Elysia · Bun · Drizzle · PostgreSQL · LangGraph · React 19 ·
+              Lambda · SQS
+            </p>
+          </div>
+          <div class="project-body">
+            <p>
+              <strong
+                >Agricultural operations SaaS with a production-grade AI
+                assistant.</strong
+              >
+            </p>
+            <p>
+              Livestock, pasture, fleet, planning, and finance for rural
+              properties — plus an AI coworker built as a supervisor with six
+              domain agents that answers from the farm's own data, streamed
+              live.
+            </p>
+            <p>
+              <span class="receipt-label">Why read it:</span> this is LLM
+              engineering held to production standards — guardrail pipeline,
+              permission-aware data access, eval banks, per-call cost metering,
+              BYOK. AI quality is measured, not asserted.
+            </p>
+            <p class="case-cta">
+              <span class="case-pending">Full case study in progress.</span>
+            </p>
+          </div>
+        </article>
+
+        <article class="project" id="comms">
+          <div class="project-meta">
+            <h3>Comms</h3>
+            <p class="project-stack">
+              Elysia · Bun · DynamoDB · PostgreSQL · SQS · Lambda · SES ·
+              Stripe
+            </p>
+          </div>
+          <div class="project-body">
+            <p><strong>One API for transactional Email + WhatsApp.</strong></p>
+            <p>
+              Send through a single contract; a queue-backed worker handles
+              provider selection, retries, fallbacks, and accounting. The
+              reliability layer <em>is</em> the product.
+            </p>
+            <p>
+              <span class="receipt-label">Why read it:</span> circuit breakers,
+              token-bucket rate limiting, exponential backoff with jitter,
+              claim-before-send idempotency, a monotonic credit ledger in
+              micros, and a dual Postgres/DynamoDB store split by workload.
+              This is the distributed-systems case study.
+            </p>
+            <p class="case-cta">
+              <span class="case-pending">Full case study in progress.</span>
+            </p>
+          </div>
+        </article>
+
+        <article class="project" id="expertcv">
+          <div class="project-meta">
+            <h3>ExpertCV</h3>
+            <span class="project-live">
+              <a href="https://expertcv.com.br">expertcv.com.br</a>
+            </span>
+            <p class="project-stack">
+              Fastify · DynamoDB · React 19 · Slate · Puppeteer · OpenAI ·
+              Stripe · AWS
+            </p>
+          </div>
+          <div class="project-body">
+            <p><strong>AI-assisted CV builder.</strong></p>
+            <p>
+              A real editor (drag-and-drop sections, rich text, live A4
+              preview), 37 templates, pixel-perfect PDF export, and a
+              tailored-resume pipeline that turns a profile plus a job posting
+              into a targeted CV.
+            </p>
+            <p>
+              <span class="receipt-label">Why read it:</span> the AI is
+              forbidden from inventing achievements — every generated item is
+              grounded to the user's profile via an evidence map. Plus an
+              SSRF-hardened URL reader chain and an ATS validator that spends
+              zero LLM tokens. This is the responsible-AI-features case study.
+            </p>
+            <p class="case-cta">
+              <span class="case-pending">Full case study in progress.</span>
+            </p>
+          </div>
+        </article>
+
+        <article class="project" id="internal-platform">
+          <div class="project-meta">
+            <h3>Internal Platform</h3>
+            <p class="project-stack">
+              Terraform · Terragrunt · GitHub Actions (OIDC) · Bash · Claude
+              Code · Obsidian
+            </p>
+          </div>
+          <div class="project-body">
+            <p>
+              <strong>The six-repo system every project above runs on.</strong>
+            </p>
+            <p>
+              A Terraform module library (43 modules, semver-tagged), a
+              Terragrunt live config across 8 AWS accounts with zero long-lived
+              credentials, 9 reusable CI/CD workflows, a 10-minute laptop
+              bootstrap, an AI plugin marketplace, and a git-versioned
+              knowledge vault.
+            </p>
+            <p>
+              <span class="receipt-label">Why read it:</span> platform
+              engineering treated as a product — this is the case study for the
+              platform-engineer half of my profile.
+            </p>
+            <p class="case-cta">
+              <span class="case-pending">Full case study in progress.</span>
+            </p>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <div class="colophon">
+      <div class="container">
+        <section aria-labelledby="contact-title">
+          <h2 id="contact-title">Want the deeper story on any of these?</h2>
+          <p class="colophon-lead">
+            Architecture diagrams, decisions, trade-offs? Ask me. Walking
+            through real systems is my favorite interview.
+          </p>
+          <div class="colophon-actions">
+            <a class="button button-paper" href="mailto:wanpdsantos@gmail.com"
+              >wanpdsantos@gmail.com</a
+            >
+          </div>
+        </section>
+        <footer class="site-footer">
+          <p>Wanderson Pinto — Senior Platform / Fullstack Engineer</p>
+          <p>
+            <a href="mailto:wanpdsantos@gmail.com">wanpdsantos@gmail.com</a> ·
+            <a href="https://www.linkedin.com/in/wanpdsantos">LinkedIn</a> ·
+            Brazil (remote)
+          </p>
+        </footer>
+      </div>
+    </div>
+  </body>
+</html>

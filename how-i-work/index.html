@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>How I Work — Wanderson Pinto</title>
+    <meta
+      name="description"
+      content="Six working principles, each backed by a specific decision in a real, shipped system — so you can judge the work, not the words."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='9' fill='%232A4A73'/%3E%3Ctext x='32' y='45' font-family='Helvetica,Arial,sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23F4F6F9'%3EW%3C/text%3E%3C/svg%3E"
+    />
+    <link
+      rel="preload"
+      href="../public/fonts/schibsted-grotesk-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container">
+        <a class="brand" href="../">Wanderson Pinto</a>
+        <nav class="site-nav" aria-label="Main">
+          <a href="../projects/">Projects</a>
+          <a href="./" aria-current="page">How I Work</a>
+          <a href="../about.html">About</a>
+        </nav>
+        <a class="button nav-cta" href="mailto:wanpdsantos@gmail.com">Get in touch →</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="page-hero container">
+        <h1>Principles are cheap. Here's each one with receipts.</h1>
+        <p class="lead">
+          Anyone can list values on a website. Every principle below links to a
+          specific decision in a real, shipped system — so you can judge the
+          work, not the words.
+        </p>
+      </section>
+
+      <div class="container">
+        <section class="principle" aria-labelledby="p1">
+          <h2 id="p1">1. I deliver value, not just code.</h2>
+          <p>
+            A feature isn't the endpoint and the screen — it's the change in
+            the user's day. So I start from the user's job and work backwards
+            to the architecture.
+          </p>
+          <p>
+            <span class="receipt-label">Receipt:</span> RuralOps' Financial Hub
+            exists because farm operators couldn't answer "is this operation
+            making money?" without a spreadsheet safari. Every livestock sale,
+            equipment purchase, and pasture operation posts into one ledger
+            through typed adapters — and there's an on-demand verifier so an
+            operator (or their accountant) can prove the books agree with the
+            operational events. The deliverable was <em>trust in the
+            numbers</em>, and the architecture followed from that.
+          </p>
+        </section>
+
+        <section class="principle" aria-labelledby="p2">
+          <h2 id="p2">2. I pick the stack per problem — and I can defend every pick.</h2>
+          <p>
+            Four products, four different sets of choices. Not because variety
+            is fun, but because the workloads differ.
+          </p>
+          <p><span class="receipt-label">Receipts:</span></p>
+          <ul>
+            <li>
+              Comms stores messages in <strong>DynamoDB</strong> (append-heavy,
+              partition-friendly, 90-day TTL) and money in
+              <strong>Postgres</strong> (transactional) — one product, two
+              stores, each matched to its workload.
+            </li>
+            <li>
+              ExpertCV is <strong>DynamoDB-only</strong>: single-user documents
+              with a composite key of (userId, curriculumId) make an unscoped
+              query impossible to write by accident. No Postgres because
+              nothing there is relational enough to earn one.
+            </li>
+            <li>
+              Comms replaced Stripe <strong>webhooks</strong> with
+              <strong>sync-on-read</strong> reconciliation — a missed webhook
+              can't desync a balance. PilatesTime kept signature-verified
+              webhooks because its billing shape wants them. Same vendor,
+              opposite integration patterns, both deliberate.
+            </li>
+            <li>
+              PilatesTime runs on <strong>ECS Fargate</strong> for a long-lived
+              API; Comms' send worker is a <strong>Lambda</strong> behind SQS
+              because the workload is bursty and event-shaped.
+            </li>
+          </ul>
+        </section>
+
+        <section class="principle" aria-labelledby="p3">
+          <h2 id="p3">3. High standards, inside real constraints.</h2>
+          <p>
+            Best effort doesn't mean building the perfect system — it means
+            building the strongest system the constraints allow, and writing
+            down what was traded away.
+          </p>
+          <p><span class="receipt-label">Receipts:</span></p>
+          <ul>
+            <li>
+              ExpertCV's SSRF guard validates every redirect hop and every
+              request headless Chromium makes — and the one residual risk (DNS
+              rebinding) is named explicitly in the code with its future
+              mitigation, instead of being quietly ignored.
+            </li>
+            <li>
+              Comms' quota service fails <strong>closed</strong>: if the usage
+              store is down, sends get a 503 rather than silently
+              over-admitting. It also ships a dark-launch flag so enforcement
+              could be turned on safely.
+            </li>
+            <li>
+              Nothing merges red: pre-commit runs typecheck → format → lint →
+              contract-drift check → unit tests → build on every commit, in
+              every repo. The API client is generated from the OpenAPI spec,
+              and CI fails if it drifts — the contract cannot silently rot.
+            </li>
+          </ul>
+        </section>
+
+        <section class="principle" aria-labelledby="p4">
+          <h2 id="p4">4. I find the work. I don't wait for it.</h2>
+          <p>
+            As the platform engineer for a multi-product organization, nobody
+            handed me a backlog. I identified what would compound — shared
+            CI/CD, a module library, an onboarding bootstrap, an org-wide
+            knowledge base — aligned the priorities, and built it.
+          </p>
+          <p>
+            <span class="receipt-label">Receipt:</span> The internal platform
+            is six repositories nobody asked for and every project now depends
+            on: 43 versioned Terraform modules, 9 reusable GitHub Actions
+            workflows consumed by five applications, a 10-minute laptop
+            bootstrap, and a git-versioned decision vault. When I noticed a
+            production memory leak in RuralOps, I ran the investigation, proved
+            it was native (not JS), documented it as a decision record, and
+            shipped the fix — the whole loop, self-directed.
+          </p>
+        </section>
+
+        <section class="principle" aria-labelledby="p5">
+          <h2 id="p5">5. AI multiplies me daily — and I engineer it like production software.</h2>
+          <p>
+            I apply AI-assisted workflows to everyday engineering: accelerating
+            troubleshooting, killing repetitive tasks, scaffolding test suites
+            and migrations, and keeping documentation alive. Then I go further:
+            I built the operating layer that makes AI reliable for a whole
+            team.
+          </p>
+          <p><span class="receipt-label">Receipts:</span></p>
+          <ul>
+            <li>
+              I built a Claude Code plugin marketplace with 23 specialized
+              skills, a 17-file engineering-standards library the agents
+              actually consult, and a permission allowlist compiled from YAML
+              and reviewed in PRs — <code>terraform destroy</code> is
+              hard-blocked org-wide.
+            </li>
+            <li>
+              When AI ships <em>in</em> the product, it's held to production
+              standards: RuralOps' assistant has a guardrail pipeline
+              (injection detection, content filtering), permission-aware data
+              access (the AI sees only what the asking user may see),
+              three-level evaluation banks, and per-call cost metering with
+              BYOK support. Prompt changes are experiments with baselines — not
+              vibes.
+            </li>
+          </ul>
+        </section>
+
+        <section class="principle" aria-labelledby="p6">
+          <h2 id="p6">6. User experience is a top priority — enforced by engineering.</h2>
+          <p>
+            Satisfaction isn't a coat of paint at the end; it's a requirement I
+            build against from the first schema.
+          </p>
+          <p><span class="receipt-label">Receipts:</span></p>
+          <ul>
+            <li>
+              ExpertCV's editor: keyboard-accessible drag-and-drop (WCAG-AA),
+              auto-save so nobody loses a resume, and a PDF export rendered by
+              the same React components as the editor — what you preview is
+              exactly what you download.
+            </li>
+            <li>
+              RuralOps is built for a manager on a phone at a farm gate: mobile
+              capture sheets, voice-dictated tasks that become structured
+              records, and AI answers streamed token-by-token instead of after
+              a long wait.
+            </li>
+            <li>
+              Honest error UX everywhere: a job-posting URL that can't be read
+              tells the user to paste manually — never a silent failure, never
+              fake output.
+            </li>
+            <li>
+              Both products ship bilingual (en/pt-BR) from the schema up, with
+              plans, prices, and limits shown before users hit them — no
+              surprise lockouts.
+            </li>
+          </ul>
+        </section>
+      </div>
+    </main>
+
+    <div class="colophon">
+      <div class="container">
+        <section aria-labelledby="contact-title">
+          <h2 id="contact-title">The summary, if you skimmed</h2>
+          <p class="colophon-lead">
+            Highly technical, product-minded, self-directed. I use best
+            practices as a means — the end is software people are glad to use.
+          </p>
+          <div class="colophon-actions">
+            <a class="button button-paper" href="../projects/"
+              >See the projects →</a
+            >
+            <a href="mailto:wanpdsantos@gmail.com">wanpdsantos@gmail.com</a>
+          </div>
+        </section>
+        <footer class="site-footer">
+          <p>Wanderson Pinto — Senior Platform / Fullstack Engineer</p>
+          <p>
+            <a href="mailto:wanpdsantos@gmail.com">wanpdsantos@gmail.com</a> ·
+            <a href="https://www.linkedin.com/in/wanpdsantos">LinkedIn</a> ·
+            Brazil (remote)
+          </p>
+        </footer>
+      </div>
+    </div>
+  </body>
+</html>

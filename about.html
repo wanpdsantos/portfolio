@@ -3,36 +3,89 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Wanderson Santos — About</title>
+    <title>About — Wanderson Pinto</title>
+    <meta
+      name="description"
+      content="About Wanderson Pinto — Senior Platform / Fullstack Engineer, Brazil (remote)."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='9' fill='%232A4A73'/%3E%3Ctext x='32' y='45' font-family='Helvetica,Arial,sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23F4F6F9'%3EW%3C/text%3E%3C/svg%3E"
+    />
+    <link
+      rel="preload"
+      href="public/fonts/schibsted-grotesk-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
     <header class="site-header">
-      <a class="brand" href="index.html">WS</a>
-      <nav class="site-nav">
-        <a href="index.html">Home</a>
-        <a href="about.html" class="active">About</a>
-      </nav>
+      <div class="container">
+        <a class="brand" href="./">Wanderson Pinto</a>
+        <nav class="site-nav" aria-label="Main">
+          <a href="projects/">Projects</a>
+          <a href="how-i-work/">How I Work</a>
+          <a href="about.html" aria-current="page">About</a>
+        </nav>
+        <a class="button nav-cta" href="mailto:wanpdsantos@gmail.com">Get in touch →</a>
+      </div>
     </header>
 
-    <main class="page">
-      <section class="content">
-        <p class="eyebrow">About</p>
-        <h1>Hi, I'm Wanderson</h1>
-        <p>
-          I'm a software engineer who enjoys building web applications with a
-          focus on clean code, maintainability, and solid architecture.
+    <main id="main">
+      <section class="page-hero container">
+        <h1>Hi, I'm Wanderson.</h1>
+        <p class="lead">
+          I'm a senior platform / fullstack engineer who builds and operates
+          production SaaS end-to-end — the product, the backend, the frontend,
+          the AWS infrastructure, and the CI/CD that ships it.
         </p>
-        <p>
-          This site is a simple static portfolio hosted on GitHub Pages. Use the
-          navigation above to move between pages.
-        </p>
-        <a class="cta" href="index.html">← Back home</a>
+      </section>
+
+      <section class="section container">
+        <div class="prose">
+          <p>
+            The full story of how I got here is being written. Meanwhile, the
+            fastest way to judge the work:
+            <a href="projects/">the projects</a> and
+            <a href="how-i-work/">how I work</a>.
+          </p>
+        </div>
       </section>
     </main>
 
-    <footer class="site-footer">
-      <p>© 2026 Wanderson Santos</p>
-    </footer>
+    <div class="colophon">
+      <div class="container">
+        <section aria-labelledby="contact-title">
+          <h2 id="contact-title">
+            Hiring for Platform Engineering or Software Development?
+          </h2>
+          <p class="colophon-lead">
+            Fluent in English, based in Brazil, remote-ready across US and
+            European time zones.
+          </p>
+          <div class="colophon-actions">
+            <a class="button button-paper" href="mailto:wanpdsantos@gmail.com"
+              >wanpdsantos@gmail.com</a
+            >
+            <a href="https://www.linkedin.com/in/wanpdsantos"
+              >linkedin.com/in/wanpdsantos</a
+            >
+          </div>
+        </section>
+        <footer class="site-footer">
+          <p>Wanderson Pinto — Senior Platform / Fullstack Engineer</p>
+          <p>
+            <a href="mailto:wanpdsantos@gmail.com">wanpdsantos@gmail.com</a> ·
+            <a href="https://www.linkedin.com/in/wanpdsantos">LinkedIn</a> ·
+            Brazil (remote)
+          </p>
+        </footer>
+      </div>
+    </div>
   </body>
 </html>

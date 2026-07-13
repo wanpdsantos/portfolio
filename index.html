@@ -3,31 +3,379 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Wanderson Santos — Home</title>
+    <title>Wanderson Pinto — Senior Platform / Fullstack Engineer</title>
+    <meta
+      name="description"
+      content="I ship production software end-to-end — product, backend, frontend, cloud, and the pipeline that deploys it. Four production SaaS products on AWS, each with a stack chosen for its problem."
+    />
+    <meta property="og:title" content="Wanderson Pinto — Senior Platform / Fullstack Engineer" />
+    <meta
+      property="og:description"
+      content="I ship production software end-to-end — product, backend, frontend, cloud, and the pipeline that deploys it."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="public/profile.jpg" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='9' fill='%232A4A73'/%3E%3Ctext x='32' y='45' font-family='Helvetica,Arial,sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23F4F6F9'%3EW%3C/text%3E%3C/svg%3E"
+    />
+    <link
+      rel="preload"
+      href="public/fonts/schibsted-grotesk-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
     <header class="site-header">
-      <a class="brand" href="index.html">WS</a>
-      <nav class="site-nav">
-        <a href="index.html" class="active">Home</a>
-        <a href="about.html">About</a>
-      </nav>
+      <div class="container">
+        <a class="brand" href="./">Wanderson Pinto</a>
+        <nav class="site-nav" aria-label="Main">
+          <a href="projects/">Projects</a>
+          <a href="how-i-work/">How I Work</a>
+          <a href="about.html">About</a>
+        </nav>
+        <a class="button nav-cta" href="mailto:wanpdsantos@gmail.com">Get in touch →</a>
+      </div>
     </header>
 
-    <main class="page">
-      <section class="hero">
-        <p class="eyebrow">Portfolio</p>
-        <h1>Wanderson Santos</h1>
-        <p class="lead">
-          Software engineer building clean, reliable web applications.
-        </p>
-        <a class="cta" href="about.html">More about me →</a>
+    <main id="main">
+      <!-- Hero -->
+      <section class="hero container" aria-labelledby="hero-title">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <h1 id="hero-title">
+              I ship production software end-to-end — product, backend,
+              frontend, cloud, and the pipeline that deploys it.
+            </h1>
+            <p class="lead">
+              Senior Platform / Fullstack Engineer. I've designed, built, and
+              now operate four production SaaS products and the AWS platform
+              they run on — choosing a different stack for each one, because
+              each one solves a different problem.
+            </p>
+            <div class="hero-actions">
+              <a class="button" href="projects/">See the projects →</a>
+              <a class="button button-ghost" href="how-i-work/">How I work →</a>
+            </div>
+            <p class="hero-stack">
+              TypeScript · Python · React · AWS · Terraform · Kubernetes · LLM
+              engineering
+            </p>
+          </div>
+          <figure class="plate">
+            <img
+              src="public/profile.jpg"
+              alt="Portrait of Wanderson Pinto, smiling, in a dark green t-shirt"
+              width="1024"
+              height="1024"
+              fetchpriority="high"
+            />
+            <figcaption>Fig. 1 — The engineer in question.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Proof strip -->
+      <section class="proof" aria-labelledby="proof-title">
+        <div class="container">
+          <h2 id="proof-title" class="visually-hidden">Proof in numbers</h2>
+          <p class="table-caption">Table 1 — Production, at a glance.</p>
+          <ul class="proof-grid">
+            <li class="proof-item">
+              <span class="proof-num">4</span>
+              <span class="proof-label">production SaaS products live on AWS</span>
+            </li>
+            <li class="proof-item">
+              <span class="proof-num">8</span>
+              <span class="proof-label">
+                AWS accounts, deployed with zero long-lived credentials
+                (OIDC-only)
+              </span>
+            </li>
+            <li class="proof-item">
+              <span class="proof-num">43</span>
+              <span class="proof-label">
+                versioned Terraform modules powering every environment
+              </span>
+            </li>
+            <li class="proof-item">
+              <span class="proof-num">9</span>
+              <span class="proof-label">
+                reusable CI/CD workflows shared by five products
+              </span>
+            </li>
+            <li class="proof-item">
+              <span class="proof-num">7+</span>
+              <span class="proof-label">
+                years building backend systems, APIs, and cloud infrastructure
+              </span>
+            </li>
+            <li class="proof-item">
+              <span class="proof-num">3</span>
+              <span class="proof-label">
+                certifications: AWS Solutions Architect, Terraform Associate,
+                PCAP
+              </span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- What I actually do -->
+      <section class="section container" aria-labelledby="value-title">
+        <div class="prose">
+          <h2 id="value-title">The value is the outcome, not the code.</h2>
+          <p>
+            Before I write anything, I want to know what the user gets out of
+            it. That changes what gets built: an enrollment wizard that catches
+            schedule conflicts <em>before</em> save, an AI resume generator
+            that is forbidden from inventing achievements, an error message
+            that tells the user what to do next instead of what went wrong
+            inside.
+          </p>
+          <p>
+            I don't wait to be handed tasks. I find the work that matters,
+            align the priority with the team, and execute it — then write the
+            decision down so the <em>why</em> survives.
+          </p>
+          <p>
+            And I hold a high bar inside real constraints. Best effort doesn't
+            mean gold-plating; it means the strongest solution the constraints
+            allow, with the trade-offs named out loud.
+          </p>
+        </div>
+      </section>
+
+      <!-- Featured projects -->
+      <section class="section container" aria-labelledby="projects-title">
+        <div class="projects-intro">
+          <h2 id="projects-title">
+            Four products, four deliberately different stacks.
+          </h2>
+          <p>
+            The stack is a decision, not a habit. Each project below chose its
+            tools for a reason — the case studies explain the reasoning.
+          </p>
+        </div>
+
+        <article class="project">
+          <div class="project-meta">
+            <h3>PilatesTime</h3>
+            <span class="project-live">
+              <a href="https://pilatestime.com.br">pilatestime.com.br</a>
+              <span class="live-note">· live in production</span>
+            </span>
+            <p class="project-stack">
+              Fastify · Drizzle · PostgreSQL · React 19 · Stripe · AWS
+            </p>
+          </div>
+          <div class="project-body">
+            <p>
+              Multi-tenant B2B SaaS for Pilates studios: scheduling, medical
+              records, enrollments, billing (incl. PIX), analytics.
+            </p>
+            <p>
+              <span class="receipt-label">Why it's interesting:</span>
+              transactional-outbox event core, 8 roles × 40+ RBAC actions, 37
+              Playwright e2e specs, ECS Fargate + RDS.
+            </p>
+            <p class="case-cta">
+              <a class="arrow-link" href="projects/#pilatestime"
+                >Read the case study →</a
+              >
+            </p>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-meta">
+            <h3>RuralOps</h3>
+            <p class="project-stack">
+              Elysia · Bun · LangGraph · PostgreSQL · React 19 · AWS Lambda
+            </p>
+          </div>
+          <div class="project-body">
+            <p>
+              Agricultural operations SaaS with a working AI coworker:
+              livestock, pasture, fleet, finance — and a supervisor + six
+              domain agents that answer from the farm's own data.
+            </p>
+            <p>
+              <span class="receipt-label">Why it's interesting:</span>
+              LLM features at production grade — guardrail pipeline,
+              permission-aware data access, eval banks, per-call cost metering,
+              BYOK.
+            </p>
+            <p class="case-cta">
+              <a class="arrow-link" href="projects/#ruralops"
+                >Read the case study →</a
+              >
+            </p>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-meta">
+            <h3>Comms</h3>
+            <p class="project-stack">
+              Elysia · Bun · DynamoDB · PostgreSQL · SQS · Lambda · Stripe
+            </p>
+          </div>
+          <div class="project-body">
+            <p>One API for transactional Email + WhatsApp.</p>
+            <p>
+              <span class="receipt-label">Why it's interesting:</span>
+              the reliability layer is the product — circuit breakers,
+              token-bucket rate limiting, backoff + jitter, provider fallback
+              chains, claim-before-send idempotency, and a dual
+              Postgres/DynamoDB store split by workload.
+            </p>
+            <p class="case-cta">
+              <a class="arrow-link" href="projects/#comms"
+                >Read the case study →</a
+              >
+            </p>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-meta">
+            <h3>ExpertCV</h3>
+            <span class="project-live">
+              <a href="https://expertcv.com.br">expertcv.com.br</a>
+            </span>
+            <p class="project-stack">
+              Fastify · DynamoDB · React 19 · Puppeteer · OpenAI · AWS
+            </p>
+          </div>
+          <div class="project-body">
+            <p>
+              AI-assisted CV builder: 37 templates, pixel-perfect A4 export,
+              and a tailored-resume pipeline grounded against the user's own
+              profile so the AI cannot invent a career.
+            </p>
+            <p>
+              <span class="receipt-label">Why it's interesting:</span>
+              EvidenceMap anti-hallucination grounding, a rule-based ATS
+              validator that spends zero tokens, and an SSRF-hardened job-URL
+              reader chain.
+            </p>
+            <p class="case-cta">
+              <a class="arrow-link" href="projects/#expertcv"
+                >Read the case study →</a
+              >
+            </p>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-meta">
+            <h3>Internal Platform</h3>
+            <p class="project-stack">
+              Terraform · Terragrunt · GitHub Actions · Bash · Claude Code
+            </p>
+          </div>
+          <div class="project-body">
+            <p>
+              The six-repo system behind all of the above. Terraform module
+              library, Terragrunt live config across 8 AWS accounts
+              (OIDC-only), 9 reusable GitHub Actions workflows, a 10-minute
+              laptop bootstrap, and an AI plugin marketplace that turns Claude
+              into an engineer who knows the org's standards.
+            </p>
+            <p>
+              <span class="receipt-label">Why it's interesting:</span>
+              platform engineering treated as a product.
+            </p>
+            <p class="case-cta">
+              <a class="arrow-link" href="projects/#internal-platform"
+                >Read the case study →</a
+              >
+            </p>
+          </div>
+        </article>
+      </section>
+
+      <!-- AI + UX spread -->
+      <section class="section container" aria-label="AI discipline and UX conviction">
+        <div class="spread">
+          <div class="spread-item">
+            <h2>
+              I work with AI the way I work with any power tool: deliberately.
+            </h2>
+            <div class="prose">
+              <p>
+                Day to day, AI-assisted workflows are how I move fast —
+                accelerating troubleshooting, eliminating repetitive work,
+                scaffolding the boring 80% so I can spend judgment on the hard
+                20%. I built my team's entire AI operating layer: 23
+                specialized Claude Code skills, a standards library the agents
+                actually read, and a permission allowlist that is reviewed in
+                PRs like any other code.
+              </p>
+              <p>
+                In production, I hold AI to the same bar as any other
+                component: the assistant in RuralOps ships with
+                prompt-injection guards, permission-aware data access,
+                evaluation banks, and per-call cost metering. AI quality is
+                measured, not asserted.
+              </p>
+            </div>
+          </div>
+          <div class="spread-item">
+            <h2>Software is only done when it's good to use.</h2>
+            <div class="prose">
+              <p>
+                User experience and user satisfaction are top priorities in
+                anything I implement — that's an engineering stance, not a
+                design department's problem. In practice it looks like:
+                WCAG-AA accessibility targets, keyboard-accessible
+                drag-and-drop, auto-save so nobody loses work, mobile-first
+                flows for users who live on their phones, honest error states
+                that say what to do next, and bilingual UIs (en/pt-BR) built
+                from the schema up.
+              </p>
+            </div>
+          </div>
+        </div>
       </section>
     </main>
 
-    <footer class="site-footer">
-      <p>© 2026 Wanderson Santos</p>
-    </footer>
+    <!-- Closing CTA + footer -->
+    <div class="colophon">
+      <div class="container">
+        <section aria-labelledby="contact-title">
+          <h2 id="contact-title">
+            Hiring for Platform Engineering or Software Development?
+          </h2>
+          <p class="colophon-lead">
+            I'm a senior engineer who delivers value, finds his own work, and
+            holds a high bar — fluent in English, based in Brazil, remote-ready
+            across US and European time zones.
+          </p>
+          <div class="colophon-actions">
+            <a class="button button-paper" href="mailto:wanpdsantos@gmail.com"
+              >wanpdsantos@gmail.com</a
+            >
+            <a href="https://www.linkedin.com/in/wanpdsantos"
+              >linkedin.com/in/wanpdsantos</a
+            >
+          </div>
+        </section>
+        <footer class="site-footer">
+          <p>Wanderson Pinto — Senior Platform / Fullstack Engineer</p>
+          <p>
+            <a href="mailto:wanpdsantos@gmail.com">wanpdsantos@gmail.com</a> ·
+            <a href="https://www.linkedin.com/in/wanpdsantos">LinkedIn</a> ·
+            Brazil (remote)
+          </p>
+        </footer>
+      </div>
+    </div>
   </body>
 </html>
