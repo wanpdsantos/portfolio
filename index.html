@@ -137,7 +137,7 @@
           <div class="project-body">
             <p>
               Multi-tenant B2B SaaS for Pilates studios: scheduling, medical
-              records, enrollments, billing (incl. PIX), analytics.
+              records, enrollments, Stripe billing, analytics.
             </p>
             <p>
               <span class="receipt-label">Why it's interesting:</span>
@@ -155,6 +155,10 @@
         <article class="project">
           <div class="project-meta">
             <h3>RuralOps</h3>
+            <span class="project-live">
+              <a href="https://ruralops.com">ruralops.com</a>
+              <span class="live-note">· live</span>
+            </span>
             <p class="project-stack">
               Elysia · Bun · LangGraph · PostgreSQL · React 19 · AWS Lambda
             </p>
@@ -169,7 +173,7 @@
               <span class="receipt-label">Why it's interesting:</span>
               LLM features at production grade — guardrail pipeline,
               permission-aware data access, eval banks, per-call cost metering,
-              BYOK.
+              and bring-your-own-key (BYOK) support.
             </p>
             <p class="case-cta">
               <a class="arrow-link" href="projects/#ruralops"
@@ -182,6 +186,10 @@
         <article class="project">
           <div class="project-meta">
             <h3>Comms</h3>
+            <span class="project-live">
+              <a href="https://comms.ndcoders.com">comms.ndcoders.com</a>
+              <span class="live-note">· live</span>
+            </span>
             <p class="project-stack">
               Elysia · Bun · DynamoDB · PostgreSQL · SQS · Lambda · Stripe
             </p>
@@ -215,15 +223,17 @@
           </div>
           <div class="project-body">
             <p>
-              AI-assisted CV builder: 37 templates, pixel-perfect A4 export,
-              and a tailored-resume pipeline grounded against the user's own
-              profile so the AI cannot invent a career.
+              AI résumé builder. Paste any job description and get an ATS-ready
+              CV tailored to it in minutes: professional templates, customizable
+              layout and fonts, one-click PDF export, and a freemium plan with
+              credit-metered AI.
             </p>
             <p>
               <span class="receipt-label">Why it's interesting:</span>
-              EvidenceMap anti-hallucination grounding, a rule-based ATS
-              validator that spends zero tokens, and an SSRF-hardened job-URL
-              reader chain.
+              grounding that keeps the AI anchored to the user's real profile
+              instead of inventing a career, a rule-based ATS check that spends
+              zero tokens, and per-user AI credit metering wired into the billing
+              tiers.
             </p>
             <p class="case-cta">
               <a class="arrow-link" href="projects/#expertcv"
@@ -244,8 +254,9 @@
             <p>
               The six-repo system behind all of the above. Terraform module
               library, Terragrunt live config across 8 AWS accounts
-              (OIDC-only), 9 reusable GitHub Actions workflows, a 10-minute
-              laptop bootstrap, and an AI plugin marketplace that turns Claude
+              (OIDC-only), 9 reusable GitHub Actions workflows, an automated
+              local development environment that onboards a new engineer in 10
+              minutes, and an AI plugin marketplace that turns Claude
               into an engineer who knows the org's standards.
             </p>
             <p>
