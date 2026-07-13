@@ -91,18 +91,6 @@
               overengineering when the modules already share one database and
               want immediate consistency.
             </li>
-            <li>
-              Comms replaced Stripe <strong>webhooks</strong> with
-              <strong>sync-on-read</strong> reconciliation — a missed webhook
-              can't desync a balance. PilatesTime kept signature-verified
-              webhooks because its billing shape wants them. Same vendor,
-              opposite integration patterns, both deliberate.
-            </li>
-            <li>
-              PilatesTime runs on <strong>ECS Fargate</strong> for a long-lived
-              API; Comms' send worker is a <strong>Lambda</strong> behind SQS
-              because the workload is bursty and event-shaped.
-            </li>
           </ul>
         </section>
 
